@@ -68,6 +68,13 @@
 
   .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}
   .title h2{font-size:clamp(22px,3vw,30px);font-weight:900}
+  .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .enroll{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:16px;font-weight:900;
+     color:#1b1660;background:var(--yellow);padding:9px 20px;border-radius:999px;letter-spacing:1px;
+     box-shadow:0 4px 0 #c99a00,0 0 18px rgba(255,216,74,.55);transition:transform .15s,box-shadow .15s}
+  .enroll:hover{transform:translateY(-2px);box-shadow:0 6px 0 #c99a00,0 0 26px rgba(255,216,74,.8)}
+  .enroll:active{transform:translateY(2px);box-shadow:0 2px 0 #c99a00}
+  .enroll:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .title .sub{font-size:14px;color:var(--cyan);font-weight:700;margin-top:2px}
   .hook{margin-top:8px;font-size:16px;font-weight:700;color:var(--yellow)}
   .meta{display:flex;flex-direction:column;gap:6px;min-width:220px}
@@ -305,6 +312,9 @@ const COURSES = [
 }
 ];
 
+/* 報名表連結：六堂課共用 */
+const ENROLL_URL = "https://alidocs.dingtalk.com/notable/share/form/v011X3lE5jg2AzAGlJb_dv19yqvsgs3oebp3pcjys_1qX0QQ0?source=link";
+
 const PATHS = [
   {name:"未上線商家", ids:["traffic","setup"]},
   {name:"AI 運營快速上手", ids:["ops","ads"]},
@@ -330,7 +340,10 @@ COURSES.forEach((c,i)=>{
   p.innerHTML = `
     <div class="top anim">
       <div class="title">
-        <h2>${c.name}</h2>
+        <div class="hrow">
+          <h2>${c.name}</h2>
+          <a class="enroll" href="${ENROLL_URL}" target="_blank" rel="noopener">報名課程 →</a>
+        </div>
         <div class="sub">${c.sub}</div>
         <div class="hook">${c.hook}</div>
       </div>
