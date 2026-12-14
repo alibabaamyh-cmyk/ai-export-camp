@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI外貿出航孵化營｜首年商家必修課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#1438d8; --bg2:#2a168c; --panel:rgba(10,20,110,.55);
+    --line:rgba(120,200,255,.35); --cyan:#3fd2ff; --yellow:#ffd84a; --pink:#ff5fae;
+    --text:#f3f6ff; --muted:#b9c6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--text);
+    background:radial-gradient(1200px 600px at 10% -10%,#3d6bff 0%,transparent 60%),
+               radial-gradient(900px 600px at 110% 110%,#6b2bd1 0%,transparent 55%),
+               linear-gradient(135deg,var(--bg1),var(--bg2));
+    min-height:100vh;padding:24px 16px 32px;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+
+  /* Header */
+  header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .brand{font-weight:900;font-style:italic;font-size:15px;letter-spacing:.5px;color:#fff}
+  .brand b{color:var(--pink)}
+  h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.15;
+     text-shadow:0 3px 0 #0b1d8a,0 0 24px rgba(63,210,255,.45)}
+  .tagline{display:inline-block;margin-top:8px;font-size:clamp(15px,1.8vw,18px);font-weight:900;letter-spacing:2px;
+     color:#1b1660;background:var(--yellow);padding:4px 14px;border-radius:6px;transform:skewX(-8deg)}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08)}
+  .badge.free{background:var(--yellow);color:#1b1660;border-color:var(--yellow)}
+
+  /* Paths */
+  .paths{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+  .paths span.lbl{font-size:13px;color:var(--muted);margin-right:4px}
+  .path{cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--text);
+        padding:7px 14px;border-radius:8px;border:1px solid var(--line);
+        background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
+        clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);
+        transition:.2s}
+  .path:hover{background:rgba(63,210,255,.2)}
+  .path.on{background:var(--pink);border-color:var(--pink)}
+
+  /* Tabs */
+  .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:0}
+  .tab{cursor:pointer;font:inherit;color:var(--muted);text-align:left;
+       padding:10px 12px 12px;border:1px solid var(--line);border-bottom:none;
+       border-radius:12px 12px 0 0;background:rgba(10,20,110,.35);transition:.25s;position:relative;overflow:hidden}
+  .tab .no{display:block;font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:1px}
+  .tab .nm{display:block;font-size:14px;font-weight:700;line-height:1.3;margin-top:2px}
+  .tab:hover{color:#fff;background:rgba(63,210,255,.15)}
+  .tab.active{color:#fff;background:var(--panel);box-shadow:inset 0 3px 0 var(--cyan)}
+  .tab.dim{opacity:.35}
+  .tab.hl{box-shadow:inset 0 3px 0 var(--pink)}
+  .tab.active.hl{box-shadow:inset 0 3px 0 var(--cyan)}
+
+  /* Panel */
+  .panel{border:1px solid var(--line);border-radius:0 0 16px 16px;background:var(--panel);
+         backdrop-filter:blur(6px);padding:22px 24px 24px;min-height:520px}
+  .pane{display:none}
+  .pane.show{display:block}
+  .anim{opacity:0;transform:translateY(12px);animation:rise .5s ease forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}
+  .title h2{font-size:clamp(22px,3vw,30px);font-weight:900}
+  .title .sub{font-size:14px;color:var(--cyan);font-weight:700;margin-top:2px}
+  .hook{margin-top:8px;font-size:16px;font-weight:700;color:var(--yellow)}
+  .meta{display:flex;flex-direction:column;gap:6px;min-width:220px}
+  .meta div{font-size:13px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+  .meta b{color:var(--cyan);margin-right:6px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h3{font-size:15px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .card h3 i{font-style:normal;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:13px}
+  .pain h3 i{background:var(--pink)} .gain h3 i{background:#22c39a}
+  .learn h3 i{background:var(--cyan);color:#0b1d8a} .who h3 i{background:var(--yellow);color:#1b1660}
+  ul{list-style:none}
+  li{font-size:14px;line-height:1.55;padding-left:16px;position:relative;margin-bottom:5px;color:#e7ecff}
+  li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+  .pain li::before{background:var(--pink)}
+  .gain li::before{background:#22c39a}
+  li b{color:#fff}
+  ol.mods{list-style:none;counter-reset:m}
+  ol.mods li{counter-increment:m;padding-left:28px}
+  ol.mods li::before{content:counter(m);width:20px;height:20px;top:2px;left:0;border-radius:5px;
+     background:rgba(63,210,255,.2);color:var(--cyan);font-size:12px;font-weight:700;display:grid;place-items:center}
+  .who .row{font-size:14px;line-height:1.55;margin-bottom:6px}
+  .who .row b{color:var(--yellow)}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(255,216,74,.15);
+       color:var(--yellow);border:1px solid rgba(255,216,74,.4);margin:2px 4px 2px 0}
+
+  .take{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .take .lbl{font-size:13px;font-weight:700;color:var(--muted);margin-right:2px}
+  .chip{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;
+        background:linear-gradient(90deg,rgba(63,210,255,.22),rgba(255,95,174,.22));border:1px solid var(--line)}
+
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+  .boss{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:rgba(255,255,255,.06)}
+  .boss em{font-style:normal;color:var(--yellow)}
+  .nav{display:flex;gap:8px}
+  .nav button{cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:#fff;padding:8px 14px;border-radius:8px;
+     border:1px solid var(--line);background:rgba(255,255,255,.08)}
+  .nav button:hover{background:rgba(63,210,255,.25)}
+  .nav button:disabled{opacity:.3;cursor:default}
+
+  @media (max-width:860px){
+    .tabs{grid-template-columns:repeat(3,1fr)}
+    .tab{border-radius:10px;border-bottom:1px solid var(--line)}
+    .panel{border-radius:16px;margin-top:8px}
+    .grid{grid-template-columns:1fr}
+    .panel{min-height:0}
+  }
+  @media (prefers-reduced-motion:reduce){.anim{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Blooming <b>New</b></div>
+      <h1>AI外貿出航孵化營</h1>
+      <div class="tagline">首年商家必修課</div>
+    </div>
+    <div class="badges">
+      <span class="badge free">國際站會員免費參加</span>
+      <span class="badge">北・中・南 巡迴開課</span>
+      <span class="badge">老闆＋主要運營 一起來</span>
+    </div>
+  </header>
+
+  <div class="paths" id="paths">
+    <span class="lbl">依您的階段選擇學習路徑：</span>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+/* ====== 課程資料：要修改文案、時長，改這裡就好 ====== */
+const COURSES = [
+{
+  id:"traffic", name:"旺舖定位及規劃", sub:"老闆必上的第一堂課",
+  duration:"",   // 例："3 小時"；留空會顯示「依各區場次公告」
+  hook:"買家已經開始用 AI 找供應商了，您的旺舖跟得上嗎？",
+  pains:[
+    "<b>以為上架就會有詢盤</b>：用內銷或 B2C 的思維做外貿，商品堆上去卻沒有曝光",
+    "<b>買家找供應商的方式變了</b>：越來越多採購用 AI 搜尋比對供應商，旺舖與商品沒調整就直接被略過",
+    "<b>老闆不懂平台邏輯</b>：團隊不知道該往哪裡使力，老闆也無法判斷投入值不值得"
+  ],
+  gains:[
+    "看懂國際站<b>流量從哪裡來、怎麼分配</b>",
+    "掌握 <b>AI 搜尋趨勢</b>下，B2B 買家的採購決策路徑",
+    "釐清自家<b>旺舖定位與發品策略</b>方向",
+    "帶走一份公司數位外貿轉型的<b>行動藍圖</b>"
+  ],
+  mods:[
+    "B2B 跨境 vs. B2C：海外買家怎麼找、怎麼比、怎麼下單",
+    "國際站流量結構：搜尋、推薦、廣告、RFQ 各自扮演的角色",
+    "AI 搜尋趨勢對旺舖與商品的影響，以及該怎麼調整",
+    "從商家視角制定旺舖定位與發品策略",
+    "數位化外貿轉型的成功關鍵與案例拆解"
+  ],
+  who:{main:"未上線商家、剛上線的企業老闆、二代接班人、高階主管",
+       also:"已上線，但想重新打好基礎的商家", tags:["決策者優先","不需電腦"]},
+  takes:["課程講義","旺舖定位思考框架","課後 AM 一對一諮詢"]
+},
+{
+  id:"setup", name:"建站資料蒐集＋AI發品", sub:"用 AI 加速上線，不再卡在準備資料",
+  duration:"",
+  hook:"開通了卻遲遲沒上線？會員期每天都在流逝。",
+  pains:[
+    "<b>不知道建站要準備什麼</b>：資料東缺西缺，一拖就是好幾個月",
+    "<b>沒有英文文案、沒有專業產品圖</b>：外包又貴又慢，自己寫又沒把握",
+    "<b>旺舖寫成公司簡介</b>：買家看不出您和其他供應商的差別",
+    "<b>一個一個手動發品</b>：效率太低，商品數遲遲衝不上來"
+  ],
+  gains:[
+    "一份完整的<b>建站資料清單</b>，知道每項素材該怎麼準備",
+    "用 AI 產出<b>旺舖定位</b>與吸引買家的<b>英文文案</b>",
+    "用 AI 製作與優化<b>精美產品圖片</b>",
+    "<b>課堂上直接完成</b>第一批商品，快速起步"
+  ],
+  mods:[
+    "建站素材盤點：公司、工廠、認證、產品資料怎麼整理",
+    "旺舖定位：目標市場、核心優勢、差異化賣點",
+    "AI 寫文案：商品標題、關鍵字、詳情頁描述",
+    "AI 做圖片：主圖、情境圖、賣點圖",
+    "實操：用 AI 工具完成發品"
+  ],
+  who:{main:"未上線商家為主",
+       also:"需要調整旺舖定位的企業老闆、二代、高階主管與運營人員", tags:["老闆＋運營同行","建議自備電腦"]},
+  takes:["課堂實操成品","AI Prompt / Skill 包","建站資料檢核表"]
+},
+{
+  id:"ops", name:"國際站開站必修課", sub:"懂規則才能事半功倍",
+  duration:"",
+  hook:"已經上線了，卻每天不知道後台該做什麼？",
+  pains:[
+    "<b>後台功能一大堆看不懂</b>：每天打開不知道該從哪裡開始",
+    "<b>不懂星等級規則</b>：該做的任務沒做，白白錯過流量與權益",
+    "<b>發品不符規則</b>：被判重複鋪貨或違規，商品分偏低、沒有曝光",
+    "<b>運營人員一換就斷層</b>：公司沒有標準作業流程"
+  ],
+  gains:[
+    "熟悉國際站<b>後台核心功能</b>，上手不再靠摸索",
+    "看懂<b>商家星等級規則與任務</b>，知道怎麼升星",
+    "掌握<b>發品基礎規則</b>，避免違規、拉高商品品質分",
+    "一份可交接的<b>每日／每週運營 SOP</b>"
+  ],
+  mods:[
+    "國際站後台基礎功能導覽",
+    "提升流量的關鍵操作要領",
+    "商家星等級規則與任務說明",
+    "發品基礎規則：類目、標題、屬性、重複鋪貨",
+    "現場實操：跟著講師一步步操作自家後台"
+  ],
+  who:{main:"已上線商家、平台運營人員",
+       also:"新接手國際站的運營、想自己掌握進度的老闆", tags:["需自備電腦實操"]},
+  takes:["課堂實操成品","運營 SOP 檢核表","課後 AM 一對一診斷"]
+},
+{
+  id:"ads", name:"電商廣告初階班", sub:"把每一分廣告費花在刀口上",
+  duration:"",
+  hook:"不敢開廣告怕浪費？開了又看不懂效果？",
+  pains:[
+    "<b>廣告費燒了卻看不出效果</b>，不知道問題在哪",
+    "<b>不懂各廣告方案的差別</b>，選錯方案、設錯預算",
+    "<b>只靠自然流量</b>：旺季曝光被同行搶走，詢盤忽高忽低"
+  ],
+  gains:[
+    "搞懂國際站<b>自然流量與付費流量的分配邏輯</b>",
+    "能<b>比較不同廣告方案</b>，選出適合自己階段的組合",
+    "<b>課堂上建立好第一個 AI 廣告計畫</b>",
+    "看懂廣告報表的<b>關鍵指標</b>，知道何時該調整"
+  ],
+  mods:[
+    "國際站流量分配邏輯",
+    "不同廣告方案的特點與對比",
+    "預算與出價的基本觀念",
+    "AI 廣告計畫實操建立",
+    "看懂基礎指標：曝光、點擊、花費、詢盤"
+  ],
+  who:{main:"已上線商家、平台運營人員",
+       also:"負責廣告預算決策的老闆或主管", tags:["需自備電腦實操"]},
+  takes:["已建立的 AI 廣告計畫","廣告設定檢核表","課後 AM 一對一診斷"]
+},
+{
+  id:"inquiry", name:"外貿業務菁英班", sub:"詢盤轉化溝通技巧",
+  duration:"",
+  hook:"詢盤進來了，為什麼訂單沒有跟著來？",
+  pains:[
+    "<b>有詢盤卻接不到單</b>：買家回一次就消失",
+    "<b>分不清真買家和比價詢價</b>：花大把時間回覆，卻都沒有結果",
+    "<b>TM 回覆太慢</b>：拉低回覆表現，也錯過黃金成交時機",
+    "<b>報價後不知道怎麼跟進</b>，追太緊怕煩、不追又怕丟單"
+  ],
+  gains:[
+    "學會<b>辨識 RFQ 與買家</b>，把時間花在對的客戶上",
+    "一套<b>快速回覆 TM 與詢盤</b>的話術與 AI 輔助方法",
+    "掌握<b>報價與跟進節奏</b>，提高回覆率與成交率",
+    "知道如何<b>引導買家線上成交第一張單</b>"
+  ],
+  mods:[
+    "有效辨識 RFQ 與買家背景分析",
+    "快速回覆 TM 與詢盤的實用技巧",
+    "買家報價策略與跟進節奏",
+    "如何引導買家線上下單、完成第一張訂單",
+    "實戰案例演練：真實詢盤情境拆解"
+  ],
+  who:{main:"已上線商家、負責回覆詢盤的平台運營人員",
+       also:"國外業務人員、業務主管", tags:["業務團隊一起來","實戰演練"]},
+  takes:["詢盤回覆 AI Prompt 包","報價跟進 SOP","課堂演練成果"]
+},
+{
+  id:"optimize", name:"平台優化班", sub:"用數據找出下一步",
+  duration:"",
+  hook:"做了一段時間成效卡關？讓數據告訴您問題在哪。",
+  pains:[
+    "<b>成效停滯</b>：曝光、詢盤卡在一個水位上不去",
+    "<b>數據很多卻看不懂</b>：只能憑感覺調整，越調越亂",
+    "<b>星等停在原地</b>：不知道差在哪一項"
+  ],
+  gains:[
+    "學會看<b>關鍵數據</b>：曝光、點擊、訪客、詢盤轉化",
+    "用<b>數據診斷</b>排出自家站台的優化優先順序",
+    "清楚的<b>星等提升路徑</b>",
+    "帶走一份<b>自家站台診斷結果與優化清單</b>"
+  ],
+  mods:[
+    "星等級數據診斷",
+    "數據漏斗：從曝光到詢盤，找出流失的環節",
+    "商品分層與重點商品優化",
+    "現場實操：診斷自家站台，確認優化方向"
+  ],
+  who:{main:"已上線商家、平台運營人員",
+       also:"上線一段時間、想突破成效瓶頸的老闆", tags:["需自備電腦實操","帶自家後台帳號"]},
+  takes:["自家站台診斷報告","優化檢核清單","課後 AM 一對一追蹤"]
+}
+];
+
+const PATHS = [
+  {name:"未上線商家", ids:["traffic","setup"]},
+  {name:"AI 運營快速上手", ids:["ops","ads"]},
+  {name:"外貿業務實戰", ids:["inquiry"]},
+  {name:"成效進階優化", ids:["optimize","ads"]}
+];
+
+/* ====== Render ====== */
+const tabsEl = document.getElementById("tabs");
+const panelEl = document.getElementById("panel");
+const pathsEl = document.getElementById("paths");
+let current = 0, activePath = -1;
+
+COURSES.forEach((c,i)=>{
+  const t = document.createElement("button");
+  t.className="tab"; t.setAttribute("role","tab");
+  t.innerHTML=`<span class="no">COURSE 0${i+1}</span><span class="nm">${c.name}</span>`;
+  t.onclick=()=>go(i);
+  tabsEl.appendChild(t);
+
+  const p = document.createElement("section");
+  p.className="pane"; p.setAttribute("role","tabpanel");
+  p.innerHTML = `
+    <div class="top anim">
+      <div class="title">
+        <h2>${c.name}</h2>
+        <div class="sub">${c.sub}</div>
+        <div class="hook">${c.hook}</div>
+      </div>
+      <div class="meta">
+        <div><b>費用</b>國際站會員免費</div>
+        <div><b>時長</b>${c.duration || "依各區場次公告"}</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card pain anim" style="animation-delay:.05s">
+        <h3><i>!</i>為什麼一定要來上？</h3>
+        <ul>${c.pains.map(x=>`<li>${x}</li>`).join("")}</ul>
+      </div>
+      <div class="card gain anim" style="animation-delay:.12s">
+        <h3><i>✓</i>上完課，您可以</h3>
+        <ul>${c.gains.map(x=>`<li>${x}</li>`).join("")}</ul>
+      </div>
+      <div class="card learn anim" style="animation-delay:.19s">
+        <h3><i>≡</i>課程內容</h3>
+        <ol class="mods">${c.mods.map(x=>`<li>${x}</li>`).join("")}</ol>
+      </div>
+      <div class="card who anim" style="animation-delay:.26s">
+        <h3><i>★</i>誰該來上？</h3>
+        <div class="row"><b>最適合：</b>${c.who.main}</div>
+        <div class="row"><b>也推薦：</b>${c.who.also}</div>
+        <div>${c.who.tags.map(x=>`<span class="tag">${x}</span>`).join("")}</div>
+      </div>
+    </div>
+    <div class="take anim" style="animation-delay:.33s">
+      <span class="lbl">🎁 課後帶走：</span>${c.takes.map(x=>`<span class="chip">${x}</span>`).join("")}
+    </div>
+    <div class="foot anim" style="animation-delay:.38s">
+      <div class="boss">歡迎企業主<em>親身入局・全程參與</em>，老闆與主要運營一起上，回公司才推得動</div>
+      <div class="nav">
+        <button data-d="-1" ${i===0?"disabled":""}>← 上一堂</button>
+        <button data-d="1" ${i===COURSES.length-1?"disabled":""}>下一堂 →</button>
+      </div>
+    </div>`;
+  p.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(i+Number(b.dataset.d)));
+  panelEl.appendChild(p);
+});
+
+PATHS.forEach((p,k)=>{
+  const b=document.createElement("button");
+  b.className="path"; b.textContent=p.name;
+  b.onclick=()=>setPath(k);
+  pathsEl.appendChild(b);
+});
+
+function setPath(k){
+  activePath = (activePath===k) ? -1 : k;
+  [...pathsEl.querySelectorAll(".path")].forEach((b,j)=>b.classList.toggle("on",j===activePath));
+  [...tabsEl.children].forEach((t,i)=>{
+    const inPath = activePath<0 || PATHS[activePath].ids.includes(COURSES[i].id);
+    t.classList.toggle("dim",!inPath);
+    t.classList.toggle("hl",activePath>=0 && inPath);
+  });
+  if(activePath>=0){
+    const first = COURSES.findIndex(c=>c.id===PATHS[activePath].ids[0]);
+    go(first);
+  }
+}
+
+function go(i, fromHash){
+  if(i<0||i>=COURSES.length) return;
+  current=i;
+  [...tabsEl.children].forEach((t,j)=>{t.classList.toggle("active",j===i);t.setAttribute("aria-selected",j===i)});
+  [...panelEl.children].forEach((p,j)=>{
+    const show=j===i;
+    p.classList.toggle("show",show);
+    if(show){ p.querySelectorAll(".anim").forEach(a=>{a.style.animation="none";a.offsetHeight;a.style.animation="";}); }
+  });
+  if(!fromHash){ try{ history.replaceState(null,"","#"+COURSES[i].id); }catch(e){ location.hash=COURSES[i].id; } }
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight") go(current+1);
+  if(e.key==="ArrowLeft") go(current-1);
+});
+function fromHash(){
+  const id=location.hash.replace("#","");
+  const i=COURSES.findIndex(c=>c.id===id);
+  go(i>=0?i:0,true);
+}
+window.addEventListener("hashchange",fromHash);
+fromHash();
+</script>
+</body>
+</html>
